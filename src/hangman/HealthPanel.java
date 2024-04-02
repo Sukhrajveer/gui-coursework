@@ -2,24 +2,26 @@ package hangman;
 
 import java.awt.Color;
 import java.awt.FlowLayout;
+import java.awt.GridLayout;
 import java.util.ArrayList;
 
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 public class HealthPanel extends JPanel{
- private ArrayList<JLabel>lifeLabels;
+ private JLabel [] lifeLabels = new JLabel[8];
  
  public HealthPanel()
  {
-	 setLayout(new FlowLayout());
-	 lifeLabels = new ArrayList<>();
-	 for(int i = 0;i < 7; i++ )
+	 setLayout(new GridLayout(1,7,4,2));
+	 
+	 for(int i = 1;i < 8; i++ )
 	 {
-		 JLabel lifeLabel = new JLabel("❤");
-		 lifeLabel.setForeground(Color.GREEN);
-		 add(lifeLabel);
-		 lifeLabels.add(lifeLabel);
+		 lifeLabels[i] = new JLabel(i+"",JLabel.CENTER);
+		 lifeLabels[i].setBackground(Color.GREEN);
+		 lifeLabels[i].setOpaque(true);
+		 add(lifeLabels[i]);
+		 
 		 
 	 }
 	 
