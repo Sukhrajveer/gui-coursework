@@ -9,7 +9,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 public class HealthPanel extends JPanel{
- private JLabel [] lifeLabels = new JLabel[8];
+ private static JLabel [] lifeLabels = new JLabel[8];
  
  public HealthPanel()
  {
@@ -26,7 +26,7 @@ public class HealthPanel extends JPanel{
 	 }
 	 
  }
- public void removeLife()
+ public static void removeLife()
  {
 	 for(JLabel lifeLabel : lifeLabels)
 	 {

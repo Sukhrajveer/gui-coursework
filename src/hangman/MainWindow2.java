@@ -15,7 +15,7 @@ package hangman;
 	import java.util.List;
 	import java.util.Random;
 
-	public class MainWindow2 extends JFrame implements WindowListener {
+	public class MainWindow2 extends JFrame  {
 		
 		
 		
@@ -28,6 +28,8 @@ package hangman;
 		
 		
 		private WordPanel wordPanel;
+
+		private ButtonPanel buttonPanel;
 		
 		 
 		
@@ -39,7 +41,7 @@ package hangman;
 			setSize(800,800);
 			setTitle("Hangman Game");
 			
-			addWindowListener(this);
+			
 			setLayout(new GridLayout(3,1));
 			setVisible(true);
 			
@@ -50,57 +52,15 @@ package hangman;
 			wordPanel = new WordPanel();
 			JPane.add(wordPanel,BorderLayout.CENTER);
 			setVisible(true);
+			
+			buttonPanel = new ButtonPanel(wordPanel);
+			JPane.add(buttonPanel,BorderLayout.SOUTH);
+			setVisible(true);
 		}
 		
 		
 		
 		
 
-
-		@Override
-		public void windowOpened(WindowEvent e) {
-			// TODO Auto-generated method stub
-			
-		}
-
-		@Override
-		public void windowClosing(WindowEvent e) {
-			// TODO Auto-generated method stub
-			
-		}
-
-		@Override
-		public void windowClosed(WindowEvent e) {
-			// TODO Auto-generated method stub
-			
-		}
-
-		@Override
-		public void windowIconified(WindowEvent e) {
-			// TODO Auto-generated method stub
-			
-		}
-
-		@Override
-		public void windowDeiconified(WindowEvent e) {
-			// TODO Auto-generated method stub
-			
-		}
-
-		@Override
-		public void windowActivated(WindowEvent e) {
-			// TODO Auto-generated method stub
-			
-		}
-
-		@Override
-		public void windowDeactivated(WindowEvent e) {
-			// TODO Auto-generated method stub
-			
-		}
 
 	}
-
-
-
-
