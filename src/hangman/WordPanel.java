@@ -40,7 +40,7 @@ public WordPanel()
 	
 	
 	
-}
+}//generates a random word from the text file
 private String RandomWord() {
 	Random random = new Random();
 	return wordList.get(random.nextInt(wordList.size()));
@@ -50,7 +50,7 @@ private String RandomWord() {
 
 
 
-
+//reads the text file and adds it to the words list array list
 private List<String> readTextFile(String fileName) {
 	List<String> wordList = new ArrayList<>();
 	try (BufferedReader Reader = new BufferedReader(new FileReader(fileName)))
@@ -66,7 +66,7 @@ private List<String> readTextFile(String fileName) {
 	return wordList;
 }
 
-
+//this assigns the underscores to the word label
 private void setLabel(int length) {
 	wordLabel = new JLabel[length];
 	Font labelFont = new Font("SANS SERIF", Font.BOLD, 46);
@@ -79,7 +79,7 @@ private void setLabel(int length) {
 		
 	}
 }
-
+//this compares the letter user typed to the letter need to be guessed
 public boolean guess(String letter) {
 	boolean correct = false;
 	for (int i = 0; i < Word.length(); i++) {
@@ -91,19 +91,11 @@ public boolean guess(String letter) {
 	}
 return correct;
 }
-
-public boolean WordGuessed() {
-	for (JLabel label : wordLabel)   {
-		if (label.getText().equals("_")) {
-			//HealthPanel.removeLife();
-			return false;
-			
-		}
-	}
-	return true;
-}
+//boolean methord in order to check weather the word has been guessed or not
 
 
+
+//
 public static boolean checkIfFinished() {
 	for(JLabel label: wordLabel)
 		if(label.getText().equals("_"))
