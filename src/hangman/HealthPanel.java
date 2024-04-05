@@ -1,23 +1,32 @@
 package hangman;
 
+
+
 import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.util.ArrayList;
 
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 public class HealthPanel extends JPanel{
- private static JLabel [] lifeLabels = new JLabel[8];
+	
+ private static JLabel [] lifeLabels = new JLabel[7];
+ private static int incorrGuess;
+ private static int no = JOptionPane.NO_OPTION;
+ private static int yes = JOptionPane.YES_OPTION;
  
  public HealthPanel()
+ //
  {
+	 incorrGuess=0;
 	 setLayout(new GridLayout(1,7,4,2));
 	 
-	 for(int i = 1;i < 8; i++ )
+	 for(int i = 0;i < 7; i++ )
 	 {
-		 lifeLabels[i] = new JLabel(i+"",JLabel.CENTER);
+		 lifeLabels[i] = new JLabel((i+1)+"",JLabel.CENTER);
 		 lifeLabels[i].setBackground(Color.GREEN);
 		 lifeLabels[i].setOpaque(true);
 		 add(lifeLabels[i]);
@@ -26,28 +35,42 @@ public class HealthPanel extends JPanel{
 	 }
 	 
  }
- public static void removeLife()
+ public static boolean removeLife()
  {
-	 for(JLabel lifeLabel : lifeLabels)
-	 {
-		 if (lifeLabel.getForeground() == Color.GREEN)
-		 {
-	 lifeLabel.setForeground(Color.GREEN);
+//	 for(JLabel lifeLabel : lifeLabels)
+//	 {
+//		 if (lifeLabel.getBackground() == Color.GREEN)
+//		 {
+//	 lifeLabel.setBackground(Color.GREEN);
+//	 
+// }
+//		 
+//		 lifeLabel.setBackground(Color.RED);
+//		 break;
+//	 }
 	 
- }
+	 incorrGuess++;
+	 System.out.println(incorrGuess+" "+lifeLabels.length);
+	 lifeLabels[lifeLabels.length-incorrGuess].setBackground(Color.red);
+	 
+	 if(incorrGuess<lifeLabels.length ) {
 		 
-		 lifeLabel.setForeground(Color.RED);
-		 break;
+		 return true;
+		 
+	 }else{
+		 return false;
 	 }
+	 
  }
 public void reset()
 {
 	for(JLabel lifeLabel : lifeLabels)
 	{
-		lifeLabel.setForeground(Color.GREEN);
+		lifeLabel.setBackground(Color.GREEN);
 	}
 }
 	
 	}
+
 
 

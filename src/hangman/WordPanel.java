@@ -16,8 +16,16 @@ import javax.swing.JPanel;
 
 
 public class WordPanel extends JPanel {
-private JLabel[] wordLabel;
-private String Word;
+private static JLabel[] wordLabel;
+private static String Word;
+
+public static String getWord() {
+	return Word;
+}
+public static void setWord(String word) {
+	Word = word;
+}
+
 private List<String> wordList;
 public WordPanel()
 {
@@ -25,8 +33,10 @@ public WordPanel()
 	wordList = readTextFile("words.txt");
 	Word = RandomWord();
 	
+	System.out.println(Word);
+	
 	setLabel(Word.length());
-	updateDisplay();
+	Display();
 	
 	
 	
@@ -85,13 +95,23 @@ return correct;
 public boolean WordGuessed() {
 	for (JLabel label : wordLabel)   {
 		if (label.getText().equals("_")) {
+			//HealthPanel.removeLife();
 			return false;
+			
 		}
 	}
 	return true;
 }
 
-private void updateDisplay() {
+
+public static boolean checkIfFinished() {
+	for(JLabel label: wordLabel)
+		if(label.getText().equals("_"))
+			return false;
+	return true;
+}
+
+private void Display() {
 	for (int i = 0; i < Word.length();i++) {
 		
 		wordLabel[i].setText("_");
@@ -99,15 +119,6 @@ private void updateDisplay() {
 	}
 }
 }
-
-
-
-
-
-
-
-
-
 
 
 
